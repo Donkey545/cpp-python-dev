@@ -1,0 +1,54 @@
+# =============================================================================
+# ROCm Tools Development Environment - Docker Compose Configuration
+# =============================================================================
+#
+# Purpose: Defines the development container service configuration for the
+#          ROCm tools project, including volume mounts, environment setup,
+#          and host connectivity.
+#
+# Service: rocm-tools-dev
+#   - Runs in privileged mode for development capabilities
+#   - Mounts workspace directory for development
+#   - Configures host network access
+#   - Uses custom Dockerfile with development tools
+#
+# Environment Configuration:
+#   - Loads environment variables from .env file
+#   - Supports custom user configuration via build arguments
+#
+# Build Arguments:
+#   - DEV_IMAGE: Version of the Dev Container Image
+#   - USERNAME: Development user account name
+#   - REMOTE_UID: User ID for workspace file ownership
+#   - REMOTE_GID: Group ID for workspace file ownership
+#   - REMOTE_GN: Group name for development user
+#
+# Volumes:
+#   - Mounts parent workspace directory at /workspaces
+#   - Uses cached mode for better performance
+# =============================================================================
+
+services:
+  rocm-tools-dev:
+    privileged: true
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+      args:
+        DEV_IMAGE: ${DEV_IMAGE}
+        USERNAME: ${USERNAME}
+        REMOTE_GID: ${REMOTE_GID}
+        REMOTE_UID: ${REMOTE_UID}
+        REMOTE_GN: ${REMOTE_GN}
+    env_file:
+      - .env
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - ../..:/workspaces:cached
+    devices:
+      - "/dev/dri"
+      - "/dev/kfd"
+    command: sleep infinity
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

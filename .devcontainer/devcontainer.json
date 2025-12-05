@@ -1,0 +1,137 @@
+/*==============================================================================
+ * ROCm Tools Development Container Configuration
+ *==============================================================================
+ *
+ * This file configures the development container environment for the ROCm
+ * Tools project. It defines VS Code settings, extensions, Docker configuration,
+ * and development environment initialization.
+ *
+ * Key Components:
+ * - Container Configuration: Docker compose setup and workspace mounting
+ * - Development Tools: VS Code extensions and settings for Python development
+ * - Git Integration: Source control and pre-commit hook configuration
+ * - Docker Integration: Outside-of-docker support for container management
+ * - User Configuration: Non-root user setup with proper permissions
+ *
+ * Reference Documentation:
+ * - DevContainer Specification: https://aka.ms/devcontainer.json
+ * - VS Code Remote Development: https://code.visualstudio.com/docs/remote/containers
+ *
+ *==============================================================================
+ */
+{
+  // Name of the development container
+  "name": "rocm-tools-and-images",
+  // Initialize environment variables before container creation
+  // These commands set up the necessary user and group information
+  // for proper container permissions and access
+  "initializeCommand": {
+    // Create .env file from versions template
+    "create-env-file": "cat .devcontainer/versions.env > .devcontainer/.env",
+    // Set up user and group IDs to match host system
+    "write-remote-uid": "echo REMOTE_UID=$(id -u) >> .devcontainer/.env",
+    "write-remote-gid": "echo REMOTE_GID=$(id -g) >> .devcontainer/.env",
+    "get-group-name": "echo REMOTE_GN=$(getent group $(id -g) | cut -d: -f1 | sed 's/ //g') >> .devcontainer/.env",
+    "write-username": "echo USERNAME=$(whoami) >> .devcontainer/.env"
+  },
+  // Docker Compose Configuration
+  "service": "rocm-tools-dev",
+  "dockerComposeFile": "docker-compose.dev.yml",
+  // Workspace Configuration
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  // Additional Volume Mounts
+  // These mounts provide access to host system resources
+  "mounts": [
+    {
+      // Docker configuration sharing for Docker-outside-of-Docker
+      "source": "${localEnv:HOME}/.docker",
+      "target": "/home/${localEnv:USER}/.docker",
+      "type": "bind"
+    }
+  ],
+  "runArgs": [
+    "--name",
+    "${localEnv:USER}_dev_rocm-tools-and-images"
+  ],
+  // Configure tool-specific properties.
+  // VS Code Specific Customizations
+  "customizations": {
+    "vscode": {
+      // VS Code Extension Configuration
+      // These extensions provide essential development capabilities:
+      // - Code Documentation and Formatting
+      // - Version Control Integration
+      // - Python Development Tools
+      // - Markdown and Diagram Support
+      "extensions": [
+        "cschlosser.doxdocgen",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "gitlab.gitlab-workflow",
+        "jebbs.plantuml",
+        "ms-azuretools.vscode-docker",
+        "ms-python.black-formatter",
+        "ms-python.pylint",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter",
+        "njpwerner.autodocstring",
+        "redhat.vscode-yaml",
+        "streetsidesoftware.code-spell-checker",
+        "stuart.unique-window-colors",
+        "yzhang.markdown-all-in-one",
+        "ms-toolsai.datawrangler",
+        "ms-azuretools.vscode-containers"
+      ],
+      // Editor Settings Configuration
+      // Configures VS Code settings specific to this container
+      "settings": {
+        "dev.containers.dockerCredentialHelper": false,
+        "editor.formatOnSave": true,
+        // Code ruler configuration for line length guidelines
+        "editor.rulers": [
+          {
+            "column": 80,
+            "color": "#ff00ff"
+          }, // Soft limit
+          {
+            "column": 120,
+            "color": "#ff0000"
+          } // Hard limit
+        ],
+        // Python Configuration
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.unittestEnabled": false,
+        // File Explorer Configuration
+        "files.exclude": {
+          ".coverage": true, // Hide coverage reports
+          ".pytest_cache": true, // Hide pytest cache
+          "__pycache__": true // Hide Python cache files
+        }
+      }
+    }
+  },
+  // Container Features Configuration
+  // Adds additional development tools and capabilities to the container
+  "features": {
+    // Git Installation and Configuration
+    "ghcr.io/devcontainers/features/git:1": "latest",
+    // Docker-outside-of-Docker Support
+    // Enables Docker commands from within the container
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:latest": {
+      "enableNonRootDocker": true, // Allow non-root user to run docker
+      "moby": false // Use Docker CE instead of Moby
+    }
+  },
+  // Post-Creation Commands
+  // These commands run after the container is created to set up the development environment
+  "postCreateCommand": {
+    "install-pre-commit": "pre-commit install",
+    "configure-git": "git config --global --add safe.directory ${containerWorkspaceFolder}"
+  },
+  // User Configuration
+  // Uses the host system's user for container operations
+  // More info: https://aka.ms/vscode-remote/containers/non-root
+  "remoteUser": "${localEnv:USER}"
+}
