@@ -50,7 +50,7 @@
     },
     {
       "source": "${localEnv:HOME}/.ssh",
-      "target": "/root/.ssh",
+      "target": "/home/${localEnv:USER}/.ssh",
       "type": "bind",
       "consistency": "cached"
     }
