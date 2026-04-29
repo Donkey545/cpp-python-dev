@@ -2,7 +2,15 @@
     "workbench.colorCustomizations": {
         "activityBar.background": "#183406",
         "titleBar.activeBackground": "#214908",
-        "titleBar.activeForeground": "#F5FDEF"
+        "titleBar.activeForeground": "#F5FDEF",
+        "titleBar.inactiveBackground": "#183406",
+        "titleBar.inactiveForeground": "#F5FDEF",
+        "statusBar.background": "#183406",
+        "statusBar.foreground": "#F5FDEF",
+        "statusBar.debuggingBackground": "#183406",
+        "statusBar.debuggingForeground": "#F5FDEF",
+        "statusBar.noFolderBackground": "#183406",
+        "statusBar.noFolderForeground": "#F5FDEF"
     },
     "cSpell.words": [
         "getent",
@@ -13,7 +21,6 @@
         "pycache",
         "pytest",
         "PYTHONPATH",
-        "rocm",
         "setuptools",
         "usermod",
         "venv"

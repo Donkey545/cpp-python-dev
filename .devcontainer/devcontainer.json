@@ -1,9 +1,9 @@
 /*==============================================================================
- * ROCm Tools Development Container Configuration
+ * CPP and Python Development Container Configuration
  *==============================================================================
  *
- * This file configures the development container environment for the ROCm
- * Tools project. It defines VS Code settings, extensions, Docker configuration,
+ * This file configures the development container environment for the CPP and Python
+ * project. It defines VS Code settings, extensions, Docker configuration,
  * and development environment initialization.
  *
  * Key Components:
@@ -21,7 +21,7 @@
  */
 {
   // Name of the development container
-  "name": "rocm-tools-and-images",
+  "name": "cpp-python-dev-container",
   // Initialize environment variables before container creation
   // These commands set up the necessary user and group information
   // for proper container permissions and access
@@ -35,7 +35,7 @@
     "write-username": "echo USERNAME=$(whoami) >> .devcontainer/.env"
   },
   // Docker Compose Configuration
-  "service": "rocm-tools-dev",
+  "service": "cpp-python-dev",
   "dockerComposeFile": "docker-compose.dev.yml",
   // Workspace Configuration
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
@@ -57,7 +57,7 @@
   ],
   "runArgs": [
     "--name",
-    "${localEnv:USER}_dev_rocm-tools-and-images"
+    "${localEnv:USER}_dev_cpp-python"
   ],
   // Configure tool-specific properties.
   // VS Code Specific Customizations

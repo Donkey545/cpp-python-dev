@@ -1,12 +1,12 @@
 # =============================================================================
-# ROCm Tools Development Environment - Docker Compose Configuration
+# CPP and Python Development Environment - Docker Compose Configuration
 # =============================================================================
 #
 # Purpose: Defines the development container service configuration for the
-#          ROCm tools project, including volume mounts, environment setup,
+#          CPP and Python , including volume mounts, environment setup,
 #          and host connectivity.
 #
-# Service: rocm-tools-dev
+# Service: CPP-PYTHON-DEV
 #   - Runs in privileged mode for development capabilities
 #   - Mounts workspace directory for development
 #   - Configures host network access
@@ -29,7 +29,7 @@
 # =============================================================================
 
 services:
-  rocm-tools-dev:
+  cpp-python-dev:
     privileged: true
     build:
       context: ..

@@ -2,19 +2,19 @@
 # Multistage Development Container Dockerfile
 # =============================================================================
 #
-# Purpose: Optimized dev container with ROCm, Python, and full Ubuntu toolset
-# Base Image: rocm-base-python (custom ROCm-aware image)
+# Purpose: Optimized dev container with CPP, Python, and full Ubuntu toolset
+# Base Image: mcr.microsoft.com/devcontainers/cpp:ubuntu-24.04
 # Maintainer: Dominic Lopriore
 #
 # Build Arguments:
-#   - DEV_IMAGE: Base image tag (default: rocm-base-python:1)
+#   - DEV_IMAGE: Base image tag (default: cpp-base-python:1)
 #   - REMOTE_UID: Development user UID
 #   - REMOTE_GID: Development user GID
 #   - REMOTE_GN: Development group name
 #   - USERNAME: Development username
 #
 # Stages:
-#   1. system-base: Install all Ubuntu and ROCm system packages
+#   1. system-base: Install all Ubuntu and system packages  (note, this was based on a minimal image originally. some installations may be reundant.)
 #   2. python-env: Build isolated Python venv
 #   3. final: Configure user and assemble runtime image
 #
@@ -38,8 +38,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Restore full Ubuntu environment (unminimize) and install standard tools
-RUN yes | unminimize && \
-    apt-get update && apt-get install -y --no-install-recommends \
+RUN yes |  apt-get update && apt-get install -y --no-install-recommends \
     # --- Standard Ubuntu Essentials ---
     sudo \
     locales \
@@ -93,13 +92,6 @@ RUN yes | unminimize && \
     libffi-dev \
     libssl-dev \
     zlib1g-dev \
-    # --- ROCm/GPU Development (adjust for your base image) ---
-    rocm-dev \
-    rocm-libs \
-    miopen-hip \
-    rocblas \
-    rocfft \
-    rocrand \
     && rm -rf /var/lib/apt/lists/*
 
 # Configure locales (common dev environment requirement)
@@ -171,8 +163,7 @@ RUN set -eux; \
 ENV HOME="/home/${USERNAME}" \
     BUILD_USER="${USERNAME}" \
     PATH="/opt/venv/bin:${PATH}" \
-    PYTHONPATH="/workspaces:${PYTHONPATH}" \
-    ROCM_PATH="/opt/rocm"
+    PYTHONPATH="/workspaces:${PYTHONPATH}"
 
 # Set working directory to workspace mount point
 WORKDIR /workspaces
